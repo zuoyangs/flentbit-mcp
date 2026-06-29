@@ -1,0 +1,18 @@
+# Binaries
+fluentbit-mcp-server
+fluentbit-mcp-server.exe
+bin/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Config (contains secrets - ignore all real configs, keep .example files)
+etc/
+!etc/*.example
+!etc/*.example.yaml

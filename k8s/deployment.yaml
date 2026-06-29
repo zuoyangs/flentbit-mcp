@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fluentbit-mcp
+  namespace: <your-namespace>
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fluentbit-mcp
+  template:
+    metadata:
+      labels:
+        app: fluentbit-mcp
+    spec:
+      imagePullSecrets:
+      - name: harbor-secret
+      containers:
+      - name: fluentbit-mcp
+        image: <your-registry>/infra/fluentbit-mcp:v1.0.0
+        imagePullPolicy: Always
+        args:
+        - "-transport"
+        - "http"
+        - "-addr"
+        - ":8083"
+        ports:
+        - containerPort: 8083
+        env:
+        - name: TZ
+          value: "Asia/Shanghai"
+        - name: MCP_PORT
+          value: "8083"
+        readinessProbe:
+          tcpSocket:
+            port: 8083
+          initialDelaySeconds: 2
+          periodSeconds: 3
+        livenessProbe:
+          tcpSocket:
+            port: 8083
+          initialDelaySeconds: 5
+          periodSeconds: 10
